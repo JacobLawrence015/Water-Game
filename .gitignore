@@ -1,0 +1,10 @@
+# Godot 3.x generated files
+.import/
+.export/
+.godot/
+
+# Godot editor files
+export.cfg
+
+# macOS
+.DS_Store

@@ -1,0 +1,8 @@
+extends StaticBody2D
+
+
+func _on_Trigger_body_entered(body):
+	
+	if body.name == "Player":
+		
+		body.cool()

@@ -1,0 +1,40 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://Scenes/Lava.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Scenes/MovingPlatform.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Scenes/Exit.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Scenes/Heater.tscn" type="PackedScene" id=4]
+[ext_resource path="res://Scenes/KillZone.tscn" type="PackedScene" id=5]
+[ext_resource path="res://LevelsTileSet.tres" type="TileSet" id=6]
+[ext_resource path="res://Scenes/Cooler.tscn" type="PackedScene" id=7]
+[ext_resource path="res://Scenes/Background.tscn" type="PackedScene" id=8]
+
+[node name="Level14" type="Node2D"]
+
+[node name="ParallaxBackground" parent="." instance=ExtResource( 8 )]
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource( 6 )
+format = 1
+tile_data = PoolIntArray( 65559, 0, 0, 65560, 0, 0, 131072, 0, 0, 131078, 0, 0, 131087, 0, 0, 131088, 0, 0, 196611, 0, 0, 458789, 0, 0, 524325, 0, 0, 589861, 0, 0, 655386, 0, 0, 655390, 0, 0, 655394, 0, 0, 655395, 0, 0, 655396, 0, 0, 655397, 0, 0 )
+
+[node name="SpawnPoint" type="Position2D" parent="."]
+position = Vector2( 32, 88 )
+
+[node name="Exit" parent="." instance=ExtResource( 3 )]
+position = Vector2( 2304, 576 )
+
+[node name="KillZone" parent="." instance=ExtResource( 5 )]
+
+[node name="MovingPlatform" parent="." instance=ExtResource( 2 )]
+position = Vector2( 576, 160 )
+
+[node name="Lava" parent="." instance=ExtResource( 1 )]
+position = Vector2( 1088, 128 )
+
+[node name="Heater" parent="." instance=ExtResource( 4 )]
+position = Vector2( 1376, 416 )
+
+[node name="Cooler" parent="." instance=ExtResource( 7 )]
+position = Vector2( 1632, 96 )
+rotation = 3.14159

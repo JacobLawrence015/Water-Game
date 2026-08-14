@@ -1,0 +1,43 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://Scenes/KillZone.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Scenes/Exit.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Scenes/Door.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Scenes/FloorSwitch.tscn" type="PackedScene" id=4]
+[ext_resource path="res://LevelsTileSet.tres" type="TileSet" id=5]
+[ext_resource path="res://Scenes/Cooler.tscn" type="PackedScene" id=6]
+[ext_resource path="res://Scenes/Background.tscn" type="PackedScene" id=7]
+
+[node name="Level18" type="Node2D"]
+
+[node name="ParallaxBackground" parent="." instance=ExtResource( 7 )]
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource( 5 )
+format = 1
+tile_data = PoolIntArray( -196598, 0, 0, -196597, 0, 0, -196596, 0, 0, -196595, 0, 0, -196594, 0, 0, -131064, 0, 0, -131063, 0, 0, -131062, 0, 0, -131058, 0, 0, -65522, 0, 0, 7, 0, 0, 8, 0, 0, 9, 0, 0, 10, 0, 0, 11, 0, 0, 12, 0, 0, 13, 0, 0, 14, 0, 0, 65542, 0, 0, 65543, 0, 0, 131077, 0, 0, 131078, 0, 0, 196608, 0, 0, 196609, 0, 0, 196610, 0, 0, 196614, 0, 0, 196615, 0, 0, 196616, 0, 0, 196617, 0, 0, 262146, 0, 0, 262147, 0, 0, 262153, 0, 0, 262154, 0, 0, 262155, 0, 0, 262156, 0, 0, 262157, 0, 0, 327683, 0, 0, 327684, 0, 0, 327693, 0, 0, 327713, 0, 0, 393220, 0, 0, 393221, 0, 0, 393222, 0, 0, 393223, 0, 0, 393224, 0, 0, 393225, 0, 0, 393226, 0, 0, 393229, 0, 0, 393249, 0, 0, 458763, 0, 0, 458765, 0, 0, 458785, 0, 0, 524299, 0, 0, 524301, 0, 0, 524321, 0, 0, 589835, 0, 0, 589837, 0, 0, 589853, 0, 0, 589854, 0, 0, 589855, 0, 0, 589856, 0, 0, 655371, 0, 0, 655373, 0, 0, 655374, 0, 0, 655388, 0, 0, 720907, 0, 0, 720923, 0, 0, 786443, 0, 0, 786444, 0, 0, 786445, 0, 0, 786446, 0, 0, 786447, 0, 0, 786448, 0, 0, 786449, 0, 0, 786455, 0, 0, 786456, 0, 0, 786457, 0, 0, 786458, 0, 0 )
+
+[node name="SpawnPoint" type="Position2D" parent="."]
+position = Vector2( 32, 152 )
+
+[node name="Exit" parent="." instance=ExtResource( 2 )]
+position = Vector2( 2048, 512 )
+
+[node name="KillZone" parent="." instance=ExtResource( 1 )]
+
+[node name="FloorSwitch2" parent="." instance=ExtResource( 4 )]
+position = Vector2( 800, -32 )
+door_path = NodePath("../Door2")
+
+[node name="FloorSwitch" parent="." instance=ExtResource( 4 )]
+position = Vector2( 480, 352 )
+door_path = NodePath("../Door")
+
+[node name="Door" parent="." instance=ExtResource( 3 )]
+position = Vector2( 608, -32 )
+
+[node name="Door2" parent="." instance=ExtResource( 3 )]
+position = Vector2( 608, 352 )
+
+[node name="Cooler" parent="." instance=ExtResource( 6 )]
+position = Vector2( 736, 416 )

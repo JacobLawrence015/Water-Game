@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://Scenes/MovingPlatform.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Scenes/Exit.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Scenes/KillZone.tscn" type="PackedScene" id=3]
+[ext_resource path="res://LevelsTileSet.tres" type="TileSet" id=4]
+[ext_resource path="res://Scenes/Background.tscn" type="PackedScene" id=5]
+
+[node name="Level20" type="Node2D"]
+
+[node name="ParallaxBackground" parent="." instance=ExtResource( 5 )]
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource( 4 )
+format = 1
+tile_data = PoolIntArray( 65536, 0, 0, 65537, 0, 0, 393240, 0, 0, 458776, 0, 0, 524312, 0, 0, 589845, 0, 0, 589846, 0, 0, 589847, 0, 0 )
+
+[node name="SpawnPoint" type="Position2D" parent="."]
+position = Vector2( 32, 24 )
+
+[node name="Exit" parent="." instance=ExtResource( 2 )]
+position = Vector2( 1472, 512 )
+
+[node name="KillZone" parent="." instance=ExtResource( 3 )]
+
+[node name="MovingPlatform" parent="." instance=ExtResource( 1 )]
+position = Vector2( 960, 160 )
+scale = Vector2( 2, 1 )
+movement = Vector2( -1, 0 )
+
+[node name="MovingPlatform2" parent="." instance=ExtResource( 1 )]
+position = Vector2( 256, 160 )
+scale = Vector2( 2, 1 )
+distance = 192
+
+[node name="MovingPlatform3" parent="." instance=ExtResource( 1 )]
+position = Vector2( 1120, 288 )
+distance = 192

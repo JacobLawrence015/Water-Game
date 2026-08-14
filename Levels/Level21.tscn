@@ -1,0 +1,81 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://Scenes/Door.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Scenes/Heater.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Scenes/Exit.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Scenes/FloorSwitch.tscn" type="PackedScene" id=4]
+[ext_resource path="res://Scenes/Cooler.tscn" type="PackedScene" id=5]
+[ext_resource path="res://Scenes/Lava.tscn" type="PackedScene" id=6]
+[ext_resource path="res://LevelsTileSet.tres" type="TileSet" id=7]
+[ext_resource path="res://Scenes/KillZone.tscn" type="PackedScene" id=8]
+[ext_resource path="res://Scenes/Background.tscn" type="PackedScene" id=9]
+
+[node name="Level21" type="Node2D"]
+
+[node name="ParallaxBackground" parent="." instance=ExtResource( 9 )]
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource( 7 )
+format = 1
+tile_data = PoolIntArray( -327666, 0, 0, -327665, 0, 0, -327663, 0, 0, -327661, 0, 0, -327660, 0, 0, -327658, 0, 0, -327657, 0, 0, -262130, 0, 0, -262121, 0, 0, -196600, 0, 0, -196599, 0, 0, -196598, 0, 0, -196597, 0, 0, -196594, 0, 0, -196585, 0, 0, -131067, 0, 0, -131066, 0, 0, -131064, 0, 0, -131061, 0, 0, -131058, 0, 0, -131049, 0, 0, -65531, 0, 0, -65525, 0, 0, -65524, 0, 0, -65523, 0, 0, -65522, 0, 0, -65520, 0, 0, -65519, 0, 0, -65518, 0, 0, -65517, 0, 0, -65516, 0, 0, -65515, 0, 0, -65513, 0, 0, 5, 0, 0, 7, 0, 0, 8, 0, 0, 10, 0, 0, 11, 0, 0, 14, 0, 0, 16, 0, 0, 23, 0, 0, 65541, 0, 0, 65543, 0, 0, 65550, 0, 0, 65552, 0, 0, 65554, 0, 0, 65555, 0, 0, 65556, 0, 0, 65557, 0, 0, 65558, 0, 0, 65559, 0, 0, 131077, 0, 0, 131079, 0, 0, 131081, 0, 0, 131082, 0, 0, 131083, 0, 0, 131084, 0, 0, 131086, 0, 0, 131088, 0, 0, 131090, 0, 0, 196611, 0, 0, 196612, 0, 0, 196613, 0, 0, 196615, 0, 0, 196617, 0, 0, 196620, 0, 0, 196624, 0, 0, 196626, 0, 0, 196628, 0, 0, 196629, 0, 0, 262151, 0, 0, 262153, 0, 0, 262160, 0, 0, 262165, 0, 0, 327680, 0, 0, 327681, 0, 0, 327682, 0, 0, 327683, 0, 0, 327684, 0, 0, 327685, 0, 0, 327687, 0, 0, 327689, 0, 0, 327690, 0, 0, 327691, 0, 0, 327692, 0, 0, 327693, 0, 0, 327694, 0, 0, 327695, 0, 0, 327696, 0, 0, 327701, 0, 0, 393221, 0, 0, 393223, 0, 0, 393230, 0, 0, 393234, 0, 0, 393235, 0, 0, 393236, 0, 0, 393237, 0, 0, 458757, 0, 0, 458759, 0, 0, 458761, 0, 0, 458762, 0, 0, 458763, 0, 0, 458764, 0, 0, 458766, 0, 0, 458768, 0, 0, 458769, 0, 0, 458770, 0, 0, 524293, 0, 0, 524295, 0, 0, 524299, 0, 0, 524302, 0, 0, 524304, 0, 0, 589829, 0, 0, 589831, 0, 0, 589832, 0, 0, 589833, 0, 0, 589835, 0, 0, 589837, 0, 0, 589838, 0, 0, 589840, 0, 0, 655365, 0, 0, 655371, 0, 0, 655376, 0, 0, 720901, 0, 0, 720902, 0, 0, 720903, 0, 0, 720905, 0, 0, 720906, 0, 0, 720907, 0, 0, 720908, 0, 0, 720910, 0, 0, 720911, 0, 0, 720912, 0, 0 )
+
+[node name="SpawnPoint" type="Position2D" parent="."]
+position = Vector2( 32, 280 )
+
+[node name="Exit" parent="." instance=ExtResource( 3 )]
+position = Vector2( 640, 256 )
+
+[node name="FloorSwitch" parent="." instance=ExtResource( 4 )]
+position = Vector2( 672, -32 )
+door_path = NodePath("../Door")
+
+[node name="Door" parent="." instance=ExtResource( 1 )]
+position = Vector2( 800, 288 )
+
+[node name="Heater" parent="." instance=ExtResource( 2 )]
+position = Vector2( 544, 736 )
+
+[node name="Cooler" parent="." instance=ExtResource( 5 )]
+position = Vector2( 480, -96 )
+rotation = 3.14159
+
+[node name="Cooler2" parent="." instance=ExtResource( 5 )]
+position = Vector2( 608, 32 )
+rotation = 3.14159
+
+[node name="FloorSwitch2" parent="." instance=ExtResource( 4 )]
+position = Vector2( 864, 96 )
+door_path = NodePath("../Door2")
+
+[node name="Door2" parent="." instance=ExtResource( 1 )]
+position = Vector2( 544, -32 )
+
+[node name="Door3" parent="." instance=ExtResource( 1 )]
+position = Vector2( 736, 96 )
+
+[node name="FloorSwitch3" parent="." instance=ExtResource( 4 )]
+position = Vector2( 1312, 352 )
+door_path = NodePath("../Door3")
+
+[node name="Heater2" parent="." instance=ExtResource( 2 )]
+position = Vector2( 864, 736 )
+
+[node name="Cooler3" parent="." instance=ExtResource( 5 )]
+position = Vector2( 1248, 224 )
+rotation = 3.14159
+
+[node name="Lava" parent="." instance=ExtResource( 6 )]
+position = Vector2( 1344, -320 )
+
+[node name="Lava2" parent="." instance=ExtResource( 6 )]
+position = Vector2( 1152, -320 )
+
+[node name="Cooler4" parent="." instance=ExtResource( 5 )]
+position = Vector2( 1056, -288 )
+rotation = 3.14159
+
+[node name="Heater3" parent="." instance=ExtResource( 2 )]
+position = Vector2( 864, 160 )
+rotation = 3.14159
+
+[node name="KillZone" parent="." instance=ExtResource( 8 )]
